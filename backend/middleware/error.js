@@ -1,0 +1,1 @@
+module.exports=(e,r,res,n)=>{console.error(e);if(e.code===11000)return res.status(409).json({message:'Username or email already exists'});res.status(e.status||500).json({message:e.message||'Server error'});};

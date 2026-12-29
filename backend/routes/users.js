@@ -1,0 +1,2 @@
+const r=require('express').Router(),c=require('../controllers/userController'),auth=require('../middleware/auth'),upload=require('../utils/upload');
+r.get('/search',auth,c.search);r.get('/:id',auth,c.getUser);r.put('/profile',auth,upload.single('profilePicture'),c.updateProfile);r.get('/:id/followers',auth,c.followers);r.get('/:id/following',auth,c.following);r.post('/:id/follow',auth,c.follow);r.delete('/:id/follow',auth,c.unfollow);module.exports=r;

@@ -1,0 +1,4 @@
+const mongoose=require('mongoose');
+const s={type:String,trim:true};
+const user=new mongoose.Schema({name:{...s,required:true,maxlength:60},username:{...s,required:true,unique:true,index:true,minlength:3,maxlength:30,match:/^[a-zA-Z0-9_.]+$/},email:{...s,required:true,unique:true,index:true,lowercase:true},password:{type:String,required:true,minlength:6,select:false},resetPasswordToken:{type:String,select:false},resetPasswordExpire:{type:Date,select:false},profilePicture:{type:String,default:''},bio:{type:String,maxlength:160,default:''},location:{type:String,maxlength:80,default:''},website:{type:String,maxlength:160,default:''},followers:[{type:mongoose.Schema.Types.ObjectId,ref:'User'}],following:[{type:mongoose.Schema.Types.ObjectId,ref:'User'}]},{timestamps:true});
+module.exports=mongoose.model('User',user);

@@ -1,0 +1,2 @@
+const r=require('express').Router(),c=require('../controllers/postController'),auth=require('../middleware/auth'),upload=require('../utils/upload');
+r.post('/',auth,upload.single('image'),c.create);r.get('/',auth,c.list);r.get('/feed',auth,c.feed);r.get('/:id',auth,c.get);r.put('/:id',auth,c.update);r.delete('/:id',auth,c.remove);r.post('/:id/like',auth,c.like);r.delete('/:id/like',auth,c.unlike);module.exports=r;
